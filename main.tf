@@ -281,10 +281,10 @@ resource "aws_iam_role_policy" "s3-access-policy" {
 # bkp
 # --- S3 Bucket ---
 resource "aws_s3_bucket" "bkp" {
-  bucket = var.s3_bucket_name
+  bucket = var.s3_bucket_name + "_bkp"
 
   tags = {
-    Name = var.s3_bucket_name
+    Name = var.s3_bucket_name + "_bkp"
   }
 }
 
