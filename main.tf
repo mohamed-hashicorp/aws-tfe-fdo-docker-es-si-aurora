@@ -241,8 +241,9 @@ resource "aws_iam_role_policy" "ssm_tls_access" {
   })
 }
 
+# run
 # --- S3 Bucket ---
-resource "aws_s3_bucket" "example" {
+resource "aws_s3_bucket" "tfe" {
   bucket = var.s3_bucket_name
 
   tags = {
@@ -269,8 +270,45 @@ resource "aws_iam_role_policy" "s3-access-policy" {
           "s3:GetBucketLocation"
         ],
         Resource = [
-          aws_s3_bucket.example.arn,
-          "${aws_s3_bucket.example.arn}/*",
+          aws_s3_bucket.tfe.arn,
+          "${aws_s3_bucket.tfe.arn}/*",
+        ]
+      }
+    ]
+  })
+}
+
+# bkp
+# --- S3 Bucket ---
+resource "aws_s3_bucket" "bkp" {
+  bucket = var.s3_bucket_name
+
+  tags = {
+    Name = var.s3_bucket_name
+  }
+}
+
+# --- IAM Role Policy for S3 Access ---
+resource "aws_iam_role_policy" "s3-access-policy-bkp" {
+  name = "${var.s3_bucket_name}-policy"
+  role = aws_iam_role.ssm.name
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Sid    = "BucketAccess",
+        Effect = "Allow",
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject",
+          "s3:ListBucket",
+          "s3:DeleteObject",
+          "s3:GetBucketLocation"
+        ],
+        Resource = [
+          aws_s3_bucket.bkp.arn,
+          "${aws_s3_bucket.bkp.arn}/*",
         ]
       }
     ]
