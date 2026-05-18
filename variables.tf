@@ -16,19 +16,19 @@ variable "email" {
 variable "tfe_license" {
   description = "TFE license"
   type        = string
-  sensitive = true
+  sensitive   = true
 }
 
 variable "tfe_admin_password" {
   description = "TFE admin password"
   type        = string
-  sensitive = true
+  sensitive   = true
 }
 
 variable "tfe_encryption_password" {
   description = "TFE encryption password"
   type        = string
-  sensitive = true
+  sensitive   = true
 }
 
 variable "tfe_image_tag" {
@@ -91,12 +91,12 @@ variable "s3_bucket_name" {
 variable "rds_password" {
   description = "RDS master user password"
   type        = string
-  sensitive = true
+  sensitive   = true
 }
 
 variable "db_user" {
   description = "RDS user"
-  type       = string
+  type        = string
 }
 
 variable "rds_db_name" {

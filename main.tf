@@ -97,7 +97,7 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-   ingress {
+  ingress {
     description = "PostgreSQL"
     from_port   = 5432
     to_port     = 5432
@@ -105,7 +105,7 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-   ingress {
+  ingress {
     description = "SSH"
     from_port   = 22
     to_port     = 22
@@ -150,11 +150,11 @@ resource "aws_instance" "this" {
     tfe_image_tag           = var.tfe_image_tag
     certs_dir               = var.certs_dir
     data_dir                = var.data_dir
-    s3_bucket_name            = var.s3_bucket_name
-    rds_password              = var.rds_password
+    s3_bucket_name          = var.s3_bucket_name
+    rds_password            = var.rds_password
     db_user                 = var.db_user
     db_endpoint             = local.rds_endpoint
-    rds_db_name              = var.rds_db_name
+    rds_db_name             = var.rds_db_name
     region                  = var.region
   }))
 
@@ -280,15 +280,15 @@ resource "aws_iam_role_policy" "s3-access-policy" {
 
 # --- Aurora PostgreSQL Cluster ---
 resource "aws_rds_cluster" "aurora" {
-  cluster_identifier     = "${var.name}-aurora-cluster"
-  engine                 = "aurora-postgresql"
-  engine_version         = "16.11"
-  master_username        = var.db_user
-  master_password        = var.rds_password
-  database_name          = var.rds_db_name
-  performance_insights_enabled          = true
-  db_subnet_group_name   = aws_db_subnet_group.default.name
-  vpc_security_group_ids = [aws_security_group.web.id]
+  cluster_identifier           = "${var.name}-aurora-cluster"
+  engine                       = "aurora-postgresql"
+  engine_version               = "16.11"
+  master_username              = var.db_user
+  master_password              = var.rds_password
+  database_name                = var.rds_db_name
+  performance_insights_enabled = true
+  db_subnet_group_name         = aws_db_subnet_group.default.name
+  vpc_security_group_ids       = [aws_security_group.web.id]
 
   skip_final_snapshot = true
 
@@ -331,7 +331,7 @@ resource "aws_db_subnet_group" "default" {
 
 locals {
   server_fullchain_pem = "${acme_certificate.server.certificate_pem}\n${acme_certificate.server.issuer_pem}"
-  rds_endpoint = "${aws_rds_cluster.aurora.endpoint}:${aws_rds_cluster.aurora.port}"
+  rds_endpoint         = "${aws_rds_cluster.aurora.endpoint}:${aws_rds_cluster.aurora.port}"
 }
 
 
